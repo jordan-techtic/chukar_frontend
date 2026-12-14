@@ -47,6 +47,6 @@ export default [
   },
   prettier,
   {
-    ignores: ['dist/', 'node_modules/', 'coverage/'],
+    ignores: [ "next-env.d.ts", ".next/**", "out/**", "build/**",'dist/', 'node_modules/', 'coverage/'],
   },
 ]
