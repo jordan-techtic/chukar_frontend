@@ -100,12 +100,19 @@ export interface CreateUserRequest {
 export interface ActivityTypeData {
   id: string
   activity_name: string
-  name?: string | null
-  title?: string | null
+  name: string
+  title: string
+  color: string
   description?: string | null
   email_subject_or_audience_notes?: string | null
-  color?: string | null
   category?: string | null
+  phone?: string | null
+  avatar?: string | null
+  address?: string | null
+  company?: string | null
+  link?: string | null
+  profile?: string | null
+  password?: string | null
 }
 
 export interface SocialPostData {

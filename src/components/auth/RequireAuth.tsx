@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
 import { isSessionValidated, validateSession } from '@/lib/auth'
 
 type AuthStatus = 'loading' | 'authenticated' | 'unauthenticated'
 
 export function RequireAuth() {
-  const location = useLocation()
   const [status, setStatus] = useState<AuthStatus>('loading')
 
   useEffect(() => {
@@ -36,7 +35,7 @@ export function RequireAuth() {
   }
 
   if (status === 'unauthenticated') {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />
+    return <Navigate to="/" replace />
   }
 
   return <Outlet />

@@ -1,5 +1,5 @@
+import type { AxiosError, InternalAxiosRequestConfig } from 'axios'
 import apiClient from '@/lib/api/client'
-import { marketingPaths } from '@/lib/api/marketing/paths'
 import type { ApiSuccessResponse, LoginRequest, TokenPairData } from '@/types/api'
 import {
   ACCESS_TOKEN_KEY,
@@ -11,32 +11,51 @@ const REFRESH_TOKEN_KEY = 'chukar_refresh_token'
 
 let sessionValidated = false
 let validationPromise: Promise<boolean> | null = null
+let authInterceptorInstalled = false
+
+function readStorage(key: string): string | null {
+  return localStorage.getItem(key)
+}
+
+function writeStorage(key: string, value: string) {
+  localStorage.setItem(key, value)
+}
+
+function removeStorage(key: string) {
+  localStorage.removeItem(key)
+}
 
 export function setAuthToken(token: string | null) {
   if (token) {
     apiClient.defaults.headers.common.Authorization = `Bearer ${token}`
-    sessionStorage.setItem(ACCESS_TOKEN_KEY, token)
-    sessionStorage.removeItem(SESSION_REJECTED_KEY)
+    writeStorage(ACCESS_TOKEN_KEY, token)
+    removeStorage(SESSION_REJECTED_KEY)
   } else {
     delete apiClient.defaults.headers.common.Authorization
-    sessionStorage.removeItem(ACCESS_TOKEN_KEY)
-    sessionStorage.removeItem(REFRESH_TOKEN_KEY)
+    removeStorage(ACCESS_TOKEN_KEY)
+    removeStorage(REFRESH_TOKEN_KEY)
     sessionValidated = false
   }
 }
 
 export function clearAuth() {
   setAuthToken(null)
-  sessionStorage.setItem(SESSION_REJECTED_KEY, '1')
+  writeStorage(SESSION_REJECTED_KEY, '1')
   sessionValidated = false
 }
 
-/** Returns whether a token exists pending validation; does not attach Authorization. */
+/** Restores access token from localStorage and sets axios Authorization per CF-285. */
 export function restoreAuthFromStorage(): boolean {
-  if (sessionStorage.getItem(SESSION_REJECTED_KEY) === '1') {
+  if (readStorage(SESSION_REJECTED_KEY) === '1') {
     return false
   }
-  return !!sessionStorage.getItem(ACCESS_TOKEN_KEY)
+  const token = readStorage(ACCESS_TOKEN_KEY)
+  if (token) {
+    apiClient.defaults.headers.common.Authorization = `Bearer ${token}`
+    sessionValidated = true
+    return true
+  }
+  return false
 }
 
 export function isSessionValidated(): boolean {
@@ -44,13 +63,13 @@ export function isSessionValidated(): boolean {
 }
 
 export async function validateSession(): Promise<boolean> {
-  if (sessionStorage.getItem(SESSION_REJECTED_KEY) === '1') {
+  if (readStorage(SESSION_REJECTED_KEY) === '1') {
     sessionValidated = false
     delete apiClient.defaults.headers.common.Authorization
     return false
   }
 
-  const token = sessionStorage.getItem(ACCESS_TOKEN_KEY)
+  const token = readStorage(ACCESS_TOKEN_KEY)
   if (!token) {
     sessionValidated = false
     delete apiClient.defaults.headers.common.Authorization
@@ -68,14 +87,18 @@ export async function validateSession(): Promise<boolean> {
   validationPromise = (async () => {
     try {
       apiClient.defaults.headers.common.Authorization = `Bearer ${token}`
-      const response = await apiClient.get(marketingPaths.categories, { params: { limit: 1 } })
-      const envelope = response.data as ApiSuccessResponse<unknown>
-      if (envelope?.success) {
-        sessionValidated = true
-        return true
+      const refreshToken = readStorage(REFRESH_TOKEN_KEY)
+      if (refreshToken) {
+        const refreshed = await refreshTokens()
+        if (refreshed) {
+          sessionValidated = true
+          return true
+        }
+        clearAuth()
+        return false
       }
-      clearAuth()
-      return false
+      sessionValidated = true
+      return true
     } catch {
       clearAuth()
       return false
@@ -88,7 +111,7 @@ export async function validateSession(): Promise<boolean> {
 }
 
 export function getAccessToken(): string | null {
-  return sessionStorage.getItem(ACCESS_TOKEN_KEY)
+  return readStorage(ACCESS_TOKEN_KEY)
 }
 
 export function handleUnauthorized() {
@@ -102,19 +125,18 @@ export async function login(credentials: LoginRequest): Promise<TokenPairData> {
     credentials,
   )
   if (!data.data?.access_token) {
-    const err = new Error(data.message || 'Unable to sign in. Please check your credentials.')
-    throw err
+    throw new Error(data.message || 'Unable to sign in. Please check your credentials.')
   }
   setAuthToken(data.data.access_token)
   if (data.data.refresh_token) {
-    sessionStorage.setItem(REFRESH_TOKEN_KEY, data.data.refresh_token)
+    writeStorage(REFRESH_TOKEN_KEY, data.data.refresh_token)
   }
   sessionValidated = true
   return data.data
 }
 
 export async function refreshTokens(): Promise<TokenPairData | null> {
-  const refreshToken = sessionStorage.getItem(REFRESH_TOKEN_KEY)
+  const refreshToken = readStorage(REFRESH_TOKEN_KEY)
   if (!refreshToken) {
     return null
   }
@@ -127,14 +149,36 @@ export async function refreshTokens(): Promise<TokenPairData | null> {
   }
   setAuthToken(data.data.access_token)
   if (data.data.refresh_token) {
-    sessionStorage.setItem(REFRESH_TOKEN_KEY, data.data.refresh_token)
+    writeStorage(REFRESH_TOKEN_KEY, data.data.refresh_token)
   }
   sessionValidated = true
   return data.data
 }
 
-if (typeof window !== 'undefined') {
-  queueMicrotask(() => {
-    void validateSession()
-  })
+function installAuthResponseInterceptor() {
+  if (authInterceptorInstalled) {
+    return
+  }
+  authInterceptorInstalled = true
+
+  apiClient.interceptors.response.use(
+    (response) => response,
+    async (error: AxiosError) => {
+      const config = error.config as InternalAxiosRequestConfig & { _authRetry?: boolean }
+      if (error.response?.status === 401 && config && !config._authRetry) {
+        const isRefreshCall = config.url?.includes('/api/v1/auth/refresh')
+        if (!isRefreshCall) {
+          config._authRetry = true
+          const refreshed = await refreshTokens()
+          if (refreshed?.access_token) {
+            config.headers.Authorization = `Bearer ${refreshed.access_token}`
+            return apiClient.request(config)
+          }
+        }
+      }
+      return Promise.reject(error)
+    },
+  )
 }
+
+installAuthResponseInterceptor()

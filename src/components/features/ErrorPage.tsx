@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { Button } from '@/components/ui/button'
 
 export default function ErrorPage() {
   return (
@@ -8,9 +7,12 @@ export default function ErrorPage() {
       <p className="max-w-md font-noto-sans text-body-sm-14 text-color-11">
         The page you are looking for does not exist or has moved.
       </p>
-      <Button asChild variant="default">
-        <Link to="/">Back to Home</Link>
-      </Button>
+      <Link
+        to="/"
+        className="inline-flex h-10 items-center justify-center rounded-lg bg-primary px-pad-16 font-noto-sans text-body-sm-14 text-primary-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        Back to Home
+      </Link>
     </div>
   )
 }

@@ -1,15 +1,8 @@
-import { FileText, Hash, Layers, ListOrdered } from 'lucide-react'
 import { AppLayout } from '@/components/layout/AppLayout'
-import { MetricCard } from '@/components/shared/MetricCard'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useCategoriesDemo } from '@/hooks/useCategoriesDemo'
-import { useNotesMetrics } from '@/hooks/useNotesMetrics'
 
 export default function Home() {
-  const notes = useNotesMetrics()
   const categories = useCategoriesDemo()
-  const meta = notes.data
 
   return (
     <AppLayout>
@@ -21,46 +14,10 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="grid gap-gap-16 sm:grid-cols-2 xl:grid-cols-5">
-          <MetricCard
-            label="Total count"
-            value={meta?.total_count ?? null}
-            icon={FileText}
-            loading={notes.loading}
-          />
-          <MetricCard label="Page" value={meta?.page ?? null} icon={Hash} loading={notes.loading} />
-          <MetricCard
-            label="Limit"
-            value={meta?.limit ?? null}
-            icon={ListOrdered}
-            loading={notes.loading}
-          />
-          <MetricCard label="Total" value={meta?.total ?? null} icon={Layers} loading={notes.loading} />
-          <MetricCard
-            label="Total pages"
-            value={meta?.total_pages ?? null}
-            icon={ListOrdered}
-            loading={notes.loading}
-          />
-        </div>
-
-        {notes.error ? (
-          <div className="flex items-center gap-3">
-            <p className="text-sm text-muted-foreground" role="status">
-              Notes metrics could not be refreshed.
-            </p>
-            <Button type="button" variant="outline" size="sm" onClick={() => void notes.retry()}>
-              Retry notes
-            </Button>
-          </div>
-        ) : null}
-
-        <Card>
-          <CardHeader>
-            <CardTitle>API status — categories</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div role="status" aria-live="polite" className="text-sm text-foreground">
+        <article className="rounded-lg border border-border bg-surface p-pad-24 shadow-sm">
+          <h2 className="font-onest text-body-20 text-color-12">API status — categories</h2>
+          <div className="mt-gap-16 space-y-gap-12">
+            <div role="status" aria-live="polite" className="font-noto-sans text-body-sm-14 text-color-11">
               {categories.loading && 'Checking API…'}
               {!categories.loading && categories.message && (
                 <span>
@@ -68,19 +25,23 @@ export default function Home() {
                 </span>
               )}
               {!categories.loading && categories.error && (
-                <span className="text-muted-foreground">{categories.error}</span>
+                <span>{categories.error}</span>
               )}
             </div>
             {!categories.loading && categories.error ? (
-              <p className="text-xs text-muted-foreground">
-                Sign in or ensure the backend is running at the configured API URL.
+              <p className="font-noto-sans text-caption-13 text-color-11">
+                Authenticate via login (future) or set token in dev.
               </p>
             ) : null}
-            <Button type="button" variant="outline" size="sm" onClick={() => void categories.retry()}>
+            <button
+              type="button"
+              className="inline-flex h-10 items-center justify-center rounded-lg border border-border bg-surface px-pad-16 font-noto-sans text-body-sm-14 text-color-12 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              onClick={() => void categories.retry()}
+            >
               Retry categories request
-            </Button>
-          </CardContent>
-        </Card>
+            </button>
+          </div>
+        </article>
       </section>
     </AppLayout>
   )
