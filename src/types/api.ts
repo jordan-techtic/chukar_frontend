@@ -94,7 +94,18 @@ export interface UserListData extends PaginatedMeta {
 
 export interface CreateUserRequest {
   email: string
-  role: ('Admin' | 'User')[]
+  role: 'Admin' | 'User'
+}
+
+export interface ActivityTypeData {
+  id: string
+  activity_name: string
+  name?: string | null
+  title?: string | null
+  description?: string | null
+  email_subject_or_audience_notes?: string | null
+  color?: string | null
+  category?: string | null
 }
 
 export interface SocialPostData {

@@ -1,3 +1,4 @@
+import { User } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import {
   DropdownMenu,
@@ -17,7 +18,7 @@ export function UserMenu() {
   const signOut = () => {
     clearAuth()
     toast.success('Signed out successfully.')
-    navigate('/login', { replace: true })
+    navigate('/', { replace: true })
   }
 
   return (
@@ -29,9 +30,10 @@ export function UserMenu() {
           aria-label="Open account menu"
         >
           <Avatar className="h-8 w-8">
-            <AvatarFallback>MT</AvatarFallback>
+            <AvatarFallback aria-hidden>
+              <User className="h-4 w-4 text-muted-foreground" />
+            </AvatarFallback>
           </Avatar>
-          <span className="hidden text-sm font-medium text-foreground sm:inline">Marketing</span>
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">

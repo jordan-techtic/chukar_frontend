@@ -23,21 +23,21 @@ export default function Home() {
 
         <div className="grid gap-gap-16 sm:grid-cols-2 xl:grid-cols-5">
           <MetricCard
-            label="Notes total_count"
+            label="Total count"
             value={meta?.total_count ?? null}
             icon={FileText}
             loading={notes.loading}
           />
-          <MetricCard label="Notes page" value={meta?.page ?? null} icon={Hash} loading={notes.loading} />
+          <MetricCard label="Page" value={meta?.page ?? null} icon={Hash} loading={notes.loading} />
           <MetricCard
-            label="Notes limit"
+            label="Limit"
             value={meta?.limit ?? null}
             icon={ListOrdered}
             loading={notes.loading}
           />
-          <MetricCard label="Notes total" value={meta?.total ?? null} icon={Layers} loading={notes.loading} />
+          <MetricCard label="Total" value={meta?.total ?? null} icon={Layers} loading={notes.loading} />
           <MetricCard
-            label="Notes total_pages"
+            label="Total pages"
             value={meta?.total_pages ?? null}
             icon={ListOrdered}
             loading={notes.loading}
