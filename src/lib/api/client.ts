@@ -1,7 +1,15 @@
 import axios from 'axios'
 import { handleUnauthorized } from '@/lib/auth'
+import { ACCESS_TOKEN_KEY } from '@/lib/auth/constants'
 
-const baseURL = import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8001'
+function publicApiBase(): string {
+  const raw =
+    (typeof process !== "undefined" && process.env.NEXT_PUBLIC_API_BASE_URL) ||
+    "http://127.0.0.1:8001";
+  return raw.replace(/\/$/, "");
+}
+
+const baseURL = publicApiBase()
 
 const apiClient = axios.create({
   baseURL,
@@ -9,6 +17,16 @@ const apiClient = axios.create({
     'Content-Type': 'application/json',
   },
 })
+
+apiClient.interceptors.request.use((config) => {
+  if (typeof window !== "undefined") {
+    const token = window.localStorage.getItem(ACCESS_TOKEN_KEY);
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+  }
+  return config;
+});
 
 apiClient.interceptors.response.use(
   (response) => response,

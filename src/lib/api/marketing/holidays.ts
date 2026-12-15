@@ -42,3 +42,7 @@ export async function updateHoliday(holidayId: string, body: UpdateHolidayReques
   )
   return data
 }
+
+export async function deleteHoliday(holidayId: string) {
+  await apiClient.delete(marketingPaths.holidayById(holidayId))
+}

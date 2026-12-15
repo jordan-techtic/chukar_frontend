@@ -24,5 +24,8 @@ export const marketingPaths = {
   profile: '/api/v1/marketing-team-member/profile',
   profilePassword: '/api/v1/marketing-team-member/profile/password',
   calendar: '/api/v1/marketing-team-member/calendar',
+  calendarNotes: '/api/v1/marketing-team-member/calendar/notes',
+  calendarNoteById: (noteId: string) =>
+    `/api/v1/marketing-team-member/calendar/notes/${noteId}`,
   filters: '/api/v1/marketing-team-member/filters',
 } as const

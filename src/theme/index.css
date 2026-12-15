@@ -1,48 +1,22 @@
+@import "../components/luna-figma/figma-theme.css";
 @import 'tailwindcss';
 
 @theme {
-  --font-onest: 'Onest', ui-sans-serif, system-ui, sans-serif;
   --font-noto-sans: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-inter: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary: #a21d35;
   --color-primary-foreground: #ffffff;
-  --color-background: #fff9f3;
   --color-foreground: #231f20;
-  --color-surface: #ffffff;
   --color-card: #ffffff;
   --color-card-foreground: #231f20;
   --color-muted: #faf3e8;
   --color-muted-foreground: #686868;
-  --color-border: #e2d9d0;
   --color-input: #e2d9d0;
   --color-ring: #a21d35;
-  --color-accent: #2a9d8f;
   --color-accent-foreground: #ffffff;
   --color-destructive: #a21d35;
   --color-destructive-foreground: #ffffff;
 
-  --color-color-10: #9ca3af;
-  --color-color-11: #4a5568;
-  --color-color-12: #111827;
   --color-color-13: #000000;
-  --color-color-14: #72516a;
-  --color-color-15: #65758b;
-  --color-color-16: #f9fafb;
-  --color-color-17: #d5ba8c;
-  --color-color-18: #fde8ed;
-  --color-color-19: #374957;
-  --color-color-20: #f2f1dd;
-  --color-color-21: #1a202c95;
-  --color-color-22: #4b5563;
-  --color-color-23: #374151;
-  --color-color-24: #718096;
-  --color-color-25: #eefbf9;
-  --color-color-26: #0083ba;
-  --color-color-27: #a0aec0;
-  --color-color-28: #fcf3f4;
-  --color-color-29: #2f80ed;
-  --color-color-30: #888888;
 
   --spacing-gap-1: 1px;
   --spacing-gap-2: 2px;

@@ -52,6 +52,16 @@ export interface NoteData {
   description?: string | null
 }
 
+export interface CreateNoteRequest {
+  title: string
+  description?: string | null
+}
+
+export interface UpdateNoteRequest {
+  title?: string
+  description?: string | null
+}
+
 export interface TokenPairData {
   access_token: string
   refresh_token: string
@@ -81,6 +91,10 @@ export interface AuditLogListData extends PaginatedMeta {
 export interface UserData {
   id: string
   email: string
+  first_name?: string | null
+  last_name?: string | null
+  phone_number?: string | null
+  bio?: string | null
   name?: string | null
   role?: string | null
   status?: 'active' | 'invited' | 'inactive'
@@ -153,6 +167,39 @@ export interface EventListData extends PaginatedMeta {
   items: EventData[]
 }
 
+export interface CalendarFeedItemData {
+  id: string
+  item_type: string
+  title: string
+  name: string
+  start_date: string
+  end_date: string
+  description?: string | null
+}
+
+export interface CalendarListData extends PaginatedMeta {
+  view: 'feed'
+  events: CalendarFeedItemData[]
+  items: CalendarFeedItemData[]
+}
+
+export interface HistoricalActivityData {
+  id: string
+  name: string
+  date: string
+  financial_metric: string
+  description?: string | null
+  event_subtitle?: string | null
+}
+
+export interface HistoricalCalendarListData extends PaginatedMeta {
+  view: 'historical'
+  activities: HistoricalActivityData[]
+  items: HistoricalActivityData[]
+}
+
+export type CalendarResponseData = CalendarListData | HistoricalCalendarListData
+
 export interface CreateEventRequest {
   title: string
   start_date: string
@@ -201,7 +248,26 @@ export interface ActivityData {
   activity_name?: string | null
   activity_type?: string | null
   title?: string | null
+  description?: string | null
+  end_date?: string | null
   status?: 'active' | 'inactive'
+}
+
+export interface ActivityListData extends PaginatedMeta {
+  activities: ActivityData[]
+  items: ActivityData[]
+}
+
+export interface CreateActivityRequest {
+  activity_name: string
+  activity_type: string
+  description: string
+  end_date: string
+}
+
+export interface CreateCategoryRequest {
+  category_name: string
+  description?: string
 }
 
 export interface UpdateActivityRequest {
@@ -225,12 +291,11 @@ export interface CreateActivityTypeRequest {
 }
 
 export interface UpdateProfileRequest {
-  first_name?: string
-  last_name?: string
-  email?: string
-  phone_number?: string
-  bio?: string
-  current_password?: string
+  first_name: string
+  last_name: string
+  email: string
+  phone_number?: string | null
+  bio?: string | null
 }
 
 export interface PatchProfilePasswordRequest {

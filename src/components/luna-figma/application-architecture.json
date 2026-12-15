@@ -1,0 +1,467 @@
+{
+  "adapter": "next",
+  "app_router": [
+    {
+      "evidence": "application_ir.routes.route:my-profile",
+      "file": "app/(app)/my-profile/page.tsx",
+      "frame_id": "5329:12027",
+      "ownership": "application",
+      "page_id": "page:my-profile:5329:12027",
+      "role": "page",
+      "route_path": "/my-profile",
+      "visual_reference": "components/luna-figma owned-layout"
+    },
+    {
+      "evidence": "application_ir.routes.route:week-calendar-default",
+      "file": "app/(app)/week-calendar-default/page.tsx",
+      "frame_id": "5602:71490",
+      "ownership": "application",
+      "page_id": "page:week-calendar-default:5602:71490",
+      "role": "page",
+      "route_path": "/week-calendar-default",
+      "visual_reference": "components/luna-figma owned-layout"
+    },
+    {
+      "evidence": "application_ir.routes.route:marketing-team-member-manage-activity",
+      "file": "app/(app)/marketing-team-member-manage-activity/page.tsx",
+      "frame_id": "5359:17106",
+      "ownership": "application",
+      "page_id": "page:marketing-team-member-manage-activity:5359:17106",
+      "role": "page",
+      "route_path": "/marketing-team-member-manage-activity",
+      "visual_reference": "components/luna-figma owned-layout"
+    },
+    {
+      "evidence": "application_ir.routes.route:monthly-calendar-historical-view",
+      "file": "app/(app)/monthly-calendar-historical-view/page.tsx",
+      "frame_id": "5645:33753",
+      "ownership": "application",
+      "page_id": "page:monthly-calendar-historical-view:5645:33753",
+      "role": "page",
+      "route_path": "/monthly-calendar-historical-view",
+      "visual_reference": "components/luna-figma owned-layout"
+    },
+    {
+      "evidence": "application_ir.routes.route:marketing-team-member-manage-category",
+      "file": "app/(app)/marketing-team-member-manage-category/page.tsx",
+      "frame_id": "5449:19126",
+      "ownership": "application",
+      "page_id": "page:marketing-team-member-manage-category:5449:19126",
+      "role": "page",
+      "route_path": "/marketing-team-member-manage-category",
+      "visual_reference": "components/luna-figma owned-layout"
+    },
+    {
+      "evidence": "application_ir.routes.route:marketing-team-member-manage-users",
+      "file": "app/(app)/marketing-team-member-manage-users/page.tsx",
+      "frame_id": "5359:17424",
+      "ownership": "application",
+      "page_id": "page:marketing-team-member-manage-users:5359:17424",
+      "role": "page",
+      "route_path": "/marketing-team-member-manage-users",
+      "visual_reference": "components/luna-figma owned-layout"
+    },
+    {
+      "evidence": "application_ir.routes.route:marketing-team-member-audit-logs",
+      "file": "app/(app)/marketing-team-member-audit-logs/page.tsx",
+      "frame_id": "5329:12177",
+      "ownership": "application",
+      "page_id": "page:marketing-team-member-audit-logs:5329:12177",
+      "role": "page",
+      "route_path": "/marketing-team-member-audit-logs",
+      "visual_reference": "components/luna-figma owned-layout"
+    },
+    {
+      "evidence": "application_ir.routes.route:marketing-team-member-manage-holiday",
+      "file": "app/(app)/marketing-team-member-manage-holiday/page.tsx",
+      "frame_id": "5621:28270",
+      "ownership": "application",
+      "page_id": "page:marketing-team-member-manage-holiday:5621:28270",
+      "role": "page",
+      "route_path": "/marketing-team-member-manage-holiday",
+      "visual_reference": "components/luna-figma owned-layout"
+    },
+    {
+      "evidence": "application_ir.routes.route:marketing-team-member-week-calendar-historical",
+      "file": "app/(app)/marketing-team-member-week-calendar-historical/page.tsx",
+      "frame_id": "5584:26945",
+      "ownership": "application",
+      "page_id": "page:marketing-team-member-week-calendar-historical:5584:26945",
+      "role": "page",
+      "route_path": "/marketing-team-member-week-calendar-historical",
+      "visual_reference": "components/luna-figma owned-layout"
+    }
+  ],
+  "modules": [
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:my-profile",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:my-profile:5329:12027"
+      ],
+      "path": "src/features/my-profile"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:add-holiday",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:add-holiday:5621:28800"
+      ],
+      "path": "src/features/add-holiday"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:add-category",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:add-category:5359:17278"
+      ],
+      "path": "src/features/add-category"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:create-activity-popup",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:create-activity-popup:5217:16193"
+      ],
+      "path": "src/features/create-activity-popup"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:week-calendar-default",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:week-calendar-default:5602:71490"
+      ],
+      "path": "src/features/week-calendar-default"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:manage-activity",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:marketing-team-member-manage-activity:5359:17106"
+      ],
+      "path": "src/features/manage-activity"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:monthly-calendar-historical-view",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:monthly-calendar-historical-view:5645:33753"
+      ],
+      "path": "src/features/monthly-calendar-historical-view"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:create-activity-type",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:create-activity-type:5449:18415"
+      ],
+      "path": "src/features/create-activity-type"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:annual-calendar-default",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:annual-calendar-default:5279:24732"
+      ],
+      "path": "src/features/annual-calendar-default"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:monthly-calendar-profile-menu",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:monthly-calendar-profile-menu:5327:3852"
+      ],
+      "path": "src/features/monthly-calendar-profile-menu"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:invite-user",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:invite-user:5449:19395"
+      ],
+      "path": "src/features/invite-user"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:manage-category",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:marketing-team-member-manage-category:5449:19126"
+      ],
+      "path": "src/features/manage-category"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:manage-users",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:marketing-team-member-manage-users:5359:17424"
+      ],
+      "path": "src/features/manage-users"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:audit-logs",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:marketing-team-member-audit-logs:5329:12177"
+      ],
+      "path": "src/features/audit-logs"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:manage-holiday",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:marketing-team-member-manage-holiday:5621:28270"
+      ],
+      "path": "src/features/manage-holiday"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:monthly-calendar-notes",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:monthly-calendar-notes:5549:55512"
+      ],
+      "path": "src/features/monthly-calendar-notes"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:week-calendar-advance-filter",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:week-calendar-advance-filter:5621:25767"
+      ],
+      "path": "src/features/week-calendar-advance-filter"
+    },
+    {
+      "evidence": "application_ir.features",
+      "id": "feature:week-calendar-historical-view",
+      "kind": "feature",
+      "ownership": "application",
+      "page_ids": [
+        "page:marketing-team-member-week-calendar-historical:5584:26945"
+      ],
+      "path": "src/features/week-calendar-historical-view"
+    },
+    {
+      "evidence": "application_ir.collections",
+      "hook": "useCollectionPageAddHoliday562128800ApiV1MarketingTeamMemCollection",
+      "id": "collection:page:add-holiday:5621:28800:api-v1-marketing-team-member-holidays",
+      "kind": "collection",
+      "ownership": "application",
+      "path": "src/features/collections/collection-page-add-holiday-5621-28800-api-v1-marketing-team-mem",
+      "supports_variable_cardinality": true
+    },
+    {
+      "evidence": "application_ir.collections",
+      "hook": "useCollectionPageWeekCalendarDefault560271490ApiV1MarketinCollection",
+      "id": "collection:page:week-calendar-default:5602:71490:api-v1-marketing-team-member-events",
+      "kind": "collection",
+      "ownership": "application",
+      "path": "src/features/collections/collection-page-week-calendar-default-5602-71490-api-v1-marketin",
+      "supports_variable_cardinality": true
+    },
+    {
+      "evidence": "application_ir.collections",
+      "hook": "useCollectionPageWeekCalendarDefault560271490ApiV1MarketinCollection",
+      "id": "collection:page:week-calendar-default:5602:71490:api-v1-marketing-team-member-calendar",
+      "kind": "collection",
+      "ownership": "application",
+      "path": "src/features/collections/collection-page-week-calendar-default-5602-71490-api-v1-marketin",
+      "supports_variable_cardinality": true
+    },
+    {
+      "api_path": "/api/v1/marketing-team-member/holidays",
+      "evidence": "application_ir.queries",
+      "id": "query:GET:/api/v1/marketing-team-member/holidays:5621:28800",
+      "kind": "query",
+      "method": "GET",
+      "ownership": "application",
+      "path": "src/api/api-v1-marketing-team-member-holidays"
+    },
+    {
+      "api_path": "/api/v1/marketing-team-member/events",
+      "evidence": "application_ir.queries",
+      "id": "query:GET:/api/v1/marketing-team-member/events:5602:71490",
+      "kind": "query",
+      "method": "GET",
+      "ownership": "application",
+      "path": "src/api/api-v1-marketing-team-member-events"
+    },
+    {
+      "api_path": "/api/v1/marketing-team-member/calendar",
+      "evidence": "application_ir.queries",
+      "id": "query:GET:/api/v1/marketing-team-member/calendar:5602:71490",
+      "kind": "query",
+      "method": "GET",
+      "ownership": "application",
+      "path": "src/api/api-v1-marketing-team-member-calendar"
+    }
+  ],
+  "notes": [
+    "Visual luna-figma files remain Figma-owned.",
+    "Application modules attach state to semantic owners (page/feature/form/collection/workflow), not a mega-hook.",
+    "Collections authorize 0..N cardinality independent of painted nodes.",
+    "Unresolved form fields stay explicit; do not invent controls.",
+    "App Router paths are adapter output only; core IR keeps Route.path strings.",
+    "layout.tsx is suggested when AppShell evidence exists across pages."
+  ],
+  "ownership": {
+    "developer_owned": [
+      "feature hooks implementations",
+      "API client wiring",
+      "approved workflow logic"
+    ],
+    "figma_owned": [
+      "components/luna-figma/* owned-layout",
+      "visual geometry classes",
+      "assets"
+    ],
+    "generated_owned": [
+      "application-model.json",
+      "application-ir.json",
+      "architecture plan modules below"
+    ]
+  },
+  "pages": [
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5329:12027",
+      "page_id": "page:my-profile:5329:12027",
+      "route": "my-profile"
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5621:28800",
+      "page_id": "page:add-holiday:5621:28800",
+      "route": null
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5359:17278",
+      "page_id": "page:add-category:5359:17278",
+      "route": null
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5217:16193",
+      "page_id": "page:create-activity-popup:5217:16193",
+      "route": null
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5602:71490",
+      "page_id": "page:week-calendar-default:5602:71490",
+      "route": "week-calendar-default"
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5359:17106",
+      "page_id": "page:marketing-team-member-manage-activity:5359:17106",
+      "route": "marketing-team-member-manage-activity"
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5645:33753",
+      "page_id": "page:monthly-calendar-historical-view:5645:33753",
+      "route": "monthly-calendar-historical-view"
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5449:18415",
+      "page_id": "page:create-activity-type:5449:18415",
+      "route": null
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5279:24732",
+      "page_id": "page:annual-calendar-default:5279:24732",
+      "route": null
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5327:3852",
+      "page_id": "page:monthly-calendar-profile-menu:5327:3852",
+      "route": null
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5449:19395",
+      "page_id": "page:invite-user:5449:19395",
+      "route": null
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5449:19126",
+      "page_id": "page:marketing-team-member-manage-category:5449:19126",
+      "route": "marketing-team-member-manage-category"
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5359:17424",
+      "page_id": "page:marketing-team-member-manage-users:5359:17424",
+      "route": "marketing-team-member-manage-users"
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5329:12177",
+      "page_id": "page:marketing-team-member-audit-logs:5329:12177",
+      "route": "marketing-team-member-audit-logs"
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5621:28270",
+      "page_id": "page:marketing-team-member-manage-holiday:5621:28270",
+      "route": "marketing-team-member-manage-holiday"
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5549:55512",
+      "page_id": "page:monthly-calendar-notes:5549:55512",
+      "route": null
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5621:25767",
+      "page_id": "page:week-calendar-advance-filter:5621:25767",
+      "route": null
+    },
+    {
+      "component": "luna-figma page (visual)",
+      "frame_id": "5584:26945",
+      "page_id": "page:marketing-team-member-week-calendar-historical:5584:26945",
+      "route": "marketing-team-member-week-calendar-historical"
+    }
+  ],
+  "visual_emit": "legacy_artboard_compatible"
+}
