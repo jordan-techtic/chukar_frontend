@@ -1,12 +1,9 @@
-import type { ReactNode } from 'react'
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
 import { MemoryRouter } from 'react-router-dom'
+import { describe, expect, it, vi } from 'vitest'
+import CategoryManagement from '@/components/features/CategoryManagement'
 import ErrorPage from '@/components/features/ErrorPage'
 import Home from '@/components/features/Home'
-import { MyProfilePage } from '@/components/luna-figma/MyProfilePage'
-import { WeekCalendarDefaultPage } from '@/components/luna-figma/WeekCalendarDefaultPage'
-import { FigmaScreenDataProvider } from '@/components/luna-figma/useFigmaScreenData'
 
 vi.mock('@/hooks/useCategoriesDemo', () => ({
   useCategoriesDemo: () => ({
@@ -35,31 +32,18 @@ vi.mock('@/hooks/useNotesMetrics', () => ({
   }),
 }))
 
-vi.mock('@/components/luna-figma/useFigmaScreenData', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('@/components/luna-figma/useFigmaScreenData')>()
-  return {
-    ...actual,
-    useFigmaScreenData: () => ({
-      bound: true,
-      values: {},
-      submitting: false,
-      status: '',
-      errors: {},
-      routePath: 'my-profile',
-      setField: vi.fn(),
-      submit: vi.fn(async () => true),
-      reload: vi.fn(),
-    }),
-    usePublishedItems: () => ({ items: [], loaded: true, error: '' }),
-    useDialogState: () => ({ isOpen: false, close: vi.fn() }),
-    useCurrentUser: () => ({ name: 'Ada Lovelace', avatarUrl: '' }),
-    figmaFieldProps: () => ({}),
-    figmaFieldError: () => '',
-    figmaActionProps: () => ({}),
-    figmaUnresolvedActionProps: () => ({}),
-    FigmaScreenDataProvider: ({ children }: { children: ReactNode }) => children,
-  }
-})
+vi.mock('@/hooks/useCategories', () => ({
+  useCategories: () => ({
+    loading: false,
+    data: [],
+    error: null,
+    retry: vi.fn(),
+    search: '',
+    setSearch: vi.fn(),
+    creating: false,
+    create: vi.fn(),
+  }),
+}))
 
 describe('smoke', () => {
   it('renders not found page', () => {
@@ -80,25 +64,14 @@ describe('smoke', () => {
     expect(screen.getByRole('heading', { name: /^home$/i })).toBeInTheDocument()
   })
 
-  it('renders My Profile heading', () => {
+  it('renders Manage Category heading and Create Category dialog on the ticket route', () => {
     render(
-      <MemoryRouter>
-        <FigmaScreenDataProvider routePath="my-profile">
-          <MyProfilePage />
-        </FigmaScreenDataProvider>
+      <MemoryRouter initialEntries={['/marketing-team-member/category/new']}>
+        <CategoryManagement />
       </MemoryRouter>,
     )
-    expect(screen.getByRole('heading', { name: /my profile/i })).toBeInTheDocument()
-  })
-
-  it('renders week calendar heading', () => {
-    render(
-      <MemoryRouter>
-        <FigmaScreenDataProvider routePath="week-calendar-default">
-          <WeekCalendarDefaultPage />
-        </FigmaScreenDataProvider>
-      </MemoryRouter>,
-    )
-    expect(screen.getByRole('heading', { name: /marketing calendar/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /manage category/i })).toBeInTheDocument()
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /create category/i })).toBeInTheDocument()
   })
 })
