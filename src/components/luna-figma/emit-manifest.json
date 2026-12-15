@@ -210,7 +210,7 @@
     "components/luna-figma/figma-responsive.css": "99ed9cca6aac659404cc8de55facbeb9d2ce6a1f",
     "components/luna-figma/figma-theme.css": "92831facb42e4e8827714b547a5faf7cb46c5ec5",
     "components/luna-figma/figmaDisplay.ts": "47144597e6b12284b9bfe714774da8cae54b172d",
-    "components/luna-figma/figmaFieldContract.ts": "dbb1c1dacf522f2c965f3f5ef3062bb1df633224",
+    "components/luna-figma/figmaFieldContract.ts": "dbe6d2cff7079df1139f47a6b3fdd4f6707941c3",
     "components/luna-figma/figmaFieldErrors.ts": "70f204effd0727bc1fb2ba3cd29716ab0cdb70e8",
     "components/luna-figma/figmaMockReads.ts": "66b29fd090a5ef60202ce64cecef07042ab45119",
     "components/luna-figma/useFigmaScreenData.ts": "8ae7689106ff85b23fe922d00eba1d1a6390ee5c",
@@ -243,5 +243,11 @@
     "5621:28270": "marketing-team-member-manage-holiday",
     "5645:33753": "monthly-calendar-historical-view"
   },
-  "wired": {}
+  "wired": {
+    "components/luna-figma/FigmaScreenRuntime.tsx": [
+      "lib/api/errors",
+      "lib/api/marketing/calendar",
+      "lib/api/marketing/events"
+    ]
+  }
 }
