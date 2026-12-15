@@ -1,0 +1,19 @@
+/**
+ * Luna generated shared component
+ * Figma componentId: repeat:3f624f6a94
+ * Component: Shared3F624F
+ * Ownership: Figma-owned layout
+ * luna-spec-codegen: owned-layout
+ */
+export function Shared3F624F({ className = "", ...rest }: { className?: string; [key: string]: unknown }) {
+  return (
+  <div data-figma-node="5449:19253" className={`box-border w-full min-w-0 h-auto flex flex-col items-start gap-1.5 ${/\b(?:absolute|fixed|sticky)\b/.test(className) ? "" : "relative"} ${className}`} {...rest}>
+    <p data-figma-node="5449:19254" className="box-border w-max max-w-[min(91px,100%)] h-auto min-h-[15px] shrink-0 font-onest text-[12px] font-[700] leading-[15px] tracking-[0.48px] uppercase text-left whitespace-nowrap text-color-11">Description</p>
+    <div data-figma-node="5449:19255" className="box-border self-stretch min-w-0 h-[136px] max-[519px]:h-auto max-[519px]:min-h-[136px] shrink-0 rounded-[8px] relative flex flex-col items-start gap-1 border-[#e2d9d0] border-[1px] pr-[11px] pb-[11px] bg-surface">
+      <div data-figma-node="5449:19259" className="box-border self-stretch min-w-0 h-auto shrink-0 relative flex flex-row items-center gap-2.5 pt-[10px] pr-[20px] pb-[10px] pl-[20px]">
+        <p data-figma-node="5449:19260" className="box-border w-[460px] shrink-0 h-auto min-h-[18px] font-onest text-[14px] font-[400] leading-[18px] text-left min-[520px]:whitespace-nowrap text-color-27">Describe key objectives, milestones and channels...</p>
+      </div>
+    </div>
+  </div>
+  );
+}

@@ -1,0 +1,28 @@
+/**
+ * Luna generated page
+ * Figma frame: 5217:16193
+ * Page: create-activity-popup
+ * Ownership: Figma-owned layout
+ * Behavior: useFigmaScreenData / figmaFieldContract
+ * luna-spec-codegen: owned-layout
+ */
+"use client";
+
+import "./figma-theme.css";
+import "./figma-responsive.css";
+import { useFigmaScreenData } from "./useFigmaScreenData";
+import { CreateActivityPopupModalWindowSection } from "./CreateActivityPopupModalWindowSection";
+
+export function CreateActivityPopupModal() {
+  const screenData = useFigmaScreenData();
+  return (
+    <div
+      data-figma-bound={screenData.bound}
+      data-figma-frame="5217:16193"
+      className="relative max-w-full"
+      style={{ width: 683, height: 410 }}
+    >
+        <CreateActivityPopupModalWindowSection />
+    </div>
+  );
+}

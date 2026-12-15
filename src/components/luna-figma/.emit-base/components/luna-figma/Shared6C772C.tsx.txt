@@ -1,0 +1,16 @@
+/**
+ * Luna generated shared component
+ * Figma componentId: repeat:6c772cf0c6
+ * Component: Shared6C772C
+ * Ownership: Figma-owned layout
+ * luna-spec-codegen: owned-layout
+ */
+import { Button } from "@/components/ui/button";
+export function Shared6C772C({ className = "", ...rest }: { className?: string; [key: string]: unknown }) {
+  return (
+  <div data-figma-node="5449:19248" className={`box-border w-full min-w-0 h-auto flex flex-col items-start gap-1.5 ${/\b(?:absolute|fixed|sticky)\b/.test(className) ? "" : "relative"} ${className}`} {...rest}>
+    <p data-figma-node="5449:19249" className="box-border w-max max-w-[min(39px,100%)] h-auto min-h-[15px] shrink-0 font-onest text-[12px] font-[700] leading-[15px] tracking-[0.48px] uppercase text-left whitespace-nowrap text-color-11">Title</p>
+    <Button data-figma-node="5449:19250" type="button" className="p-0 box-border self-stretch min-w-0 h-[44px] max-[519px]:h-auto max-[519px]:min-h-[44px] shrink-0 rounded-[8px] border-[#e2d9d0] border-[1px] pt-[10px] pr-[12px] pb-[10px] pl-[12px] inline-flex items-center justify-start whitespace-nowrap bg-surface hover:opacity-90 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:cursor-not-allowed disabled:opacity-50 gap-0 hover:bg-surface shadow-none"><span className="font-onest text-[14px] font-[400] leading-[18px] text-left text-color-27 whitespace-nowrap">e.g., Q4 Product Launch Campaign</span></Button>
+  </div>
+  );
+}

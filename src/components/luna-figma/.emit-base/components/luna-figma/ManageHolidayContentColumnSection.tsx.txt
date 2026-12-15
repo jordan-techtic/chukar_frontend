@@ -1,0 +1,105 @@
+/**
+ * Luna generated layout
+ * Figma node: 5621:28294
+ * Section: Content Column
+ * Route: /marketing-team-member-manage-holiday
+ * Ownership: Figma-owned layout
+ * Behavior: useFigmaScreenData / figmaFieldContract
+ * luna-spec-codegen: owned-layout
+ */
+import { Actions65AFF5 } from "./Actions65AFF5";
+import { ActionsF262E3 } from "./ActionsF262E3";
+import { Calendar } from "./Calendar";
+import { PaginationB3EBDA } from "./PaginationB3EBDA";
+import { StatusColumn05310C } from "./StatusColumn05310C";
+import { StatusColumnA03B73 } from "./StatusColumnA03B73";
+export function ManageHolidayContentColumnSection() {
+  return (
+    <section data-figma-node="5621:28294" className="relative box-border w-full min-w-0 min-h-[601px] flex flex-col items-start z-[2]">
+      <div data-figma-node="5621:28295" className="box-border self-stretch min-w-0 flex-1 min-h-0 relative flex flex-col items-start gap-6 pr-[40px] pb-[40px] pl-[40px]">
+        <div data-figma-node="5621:28296" role="table" className="box-border self-stretch min-w-0 h-auto shrink-0 rounded-[12px] shadow-[0px_4px_12px_0px_rgba(0,0,0,0.02)] relative flex flex-col items-start overflow-x-auto border-[#e2d9d0] border-[1px] bg-surface overflow-y-hidden max-w-full">
+          <div data-figma-node="5621:28297" role="row" className="box-border self-stretch h-auto shrink-0 relative flex flex-row items-start gap-5 flex-wrap gap-y-3 border-b border-[#e2d9d0] pt-[14px] pr-[24px] pb-[13px] pl-[24px] bg-color-9 min-w-[1360px]">
+            <p data-figma-node="5621:28298" role="columnheader" className="box-border flex-1 min-w-0 h-auto min-h-[15px] font-onest text-[12px] font-[700] leading-[15px] uppercase text-left text-text-primary">Holiday Name</p>
+            <p data-figma-node="5621:28299" role="columnheader" className="box-border w-[150px] shrink-0 h-auto min-h-[15px] font-onest text-[12px] font-[700] leading-[15px] uppercase text-left whitespace-nowrap text-text-primary">START DATE</p>
+            <p data-figma-node="5621:28300" role="columnheader" className="box-border w-[150px] shrink-0 h-auto min-h-[15px] font-onest text-[12px] font-[700] leading-[15px] uppercase text-left whitespace-nowrap text-text-primary">END DATE</p>
+            <p data-figma-node="5621:28301" role="columnheader" className="box-border w-[100px] shrink-0 h-auto min-h-[15px] font-onest text-[12px] font-[700] leading-[15px] uppercase text-left whitespace-nowrap text-text-primary">Status</p>
+            <p data-figma-node="5621:28303" role="columnheader" className="box-border w-[100px] shrink-0 h-auto min-h-[15px] font-onest text-[12px] font-[700] leading-[15px] uppercase text-right whitespace-nowrap text-text-primary">Actions</p>
+          </div>
+          <div data-figma-node="5621:28304" role="row" className="box-border self-stretch h-auto shrink-0 relative flex flex-row items-center gap-5 flex-wrap gap-y-3 border-b border-[#e2d9d0] pt-[12px] pr-[24px] pb-[11px] pl-[24px] min-w-[1360px]">
+            <div data-figma-node="5621:28305" role="cell" className="box-border flex-1 min-w-0 h-auto relative flex flex-row items-center gap-3">
+              <div data-figma-node="5621:28472" className="box-border w-[32px] shrink-0 h-[32px] rounded-[20px] relative flex flex-row items-center justify-center bg-color-18">
+                <Calendar data-figma-node="5621:28473" data-figma-component="5111:8245" className="box-border w-[16px] shrink-0 h-[16px] overflow-hidden" />
+              </div>
+              <p data-figma-node="5621:28307" className="box-border flex-1 min-w-0 h-auto min-h-[18px] font-onest text-[14px] font-[600] leading-[18px] text-left text-text-primary">New Year's Day</p>
+            </div>
+            <p data-figma-node="5621:28308" role="cell" className="box-border w-[150px] shrink-0 h-auto min-h-[18px] font-onest text-[14px] font-[400] leading-[18px] text-left whitespace-nowrap text-text-secondary">January 1, 2026</p>
+            <p data-figma-node="5621:28498" role="cell" className="box-border w-[150px] shrink-0 h-auto min-h-[18px] font-onest text-[14px] font-[400] leading-[18px] text-left whitespace-nowrap text-text-secondary">January 1, 2026</p>
+            <StatusColumnA03B73 data-figma-node="5621:28311" className="box-border w-[100px] shrink-0 h-auto" />
+            <ActionsF262E3 data-figma-node="5621:28314" className="box-border w-[100px] shrink-0 h-auto" />
+          </div>
+          <div data-figma-node="5621:28319" role="row" className="box-border self-stretch h-auto shrink-0 relative flex flex-row items-center gap-5 flex-wrap gap-y-3 border-b border-[#e2d9d0] pt-[12px] pr-[24px] pb-[11px] pl-[24px] min-w-[1360px]">
+            <div data-figma-node="5621:28320" role="cell" className="box-border flex-1 min-w-0 h-auto relative flex flex-row items-center gap-3">
+              <div data-figma-node="5621:28476" className="box-border w-[32px] shrink-0 h-[32px] rounded-[20px] relative flex flex-row items-center justify-center bg-color-18">
+                <Calendar data-figma-node="5621:28477" data-figma-component="5111:8245" className="box-border w-[16px] shrink-0 h-[16px] overflow-hidden" />
+              </div>
+              <p data-figma-node="5621:28322" className="box-border flex-1 min-w-0 h-auto min-h-[18px] font-onest text-[14px] font-[600] leading-[18px] text-left text-text-primary">Memorial Day</p>
+            </div>
+            <p data-figma-node="5621:28500" role="cell" className="box-border w-[150px] shrink-0 h-auto min-h-[18px] font-onest text-[14px] font-[400] leading-[18px] text-left whitespace-nowrap text-text-secondary">January 1, 2026</p>
+            <p data-figma-node="5621:28501" role="cell" className="box-border w-[150px] shrink-0 h-auto min-h-[18px] font-onest text-[14px] font-[400] leading-[18px] text-left whitespace-nowrap text-text-secondary">January 1, 2026</p>
+            <StatusColumnA03B73 data-figma-node="5621:28326" className="box-border w-[100px] shrink-0 h-auto" />
+            <ActionsF262E3 data-figma-node="5621:28329" className="box-border w-[100px] shrink-0 h-auto" />
+          </div>
+          <div data-figma-node="5621:28334" role="row" className="box-border self-stretch h-auto shrink-0 relative flex flex-row items-center gap-5 flex-wrap gap-y-3 border-b border-[#e2d9d0] pt-[12px] pr-[24px] pb-[11px] pl-[24px] min-w-[1360px]">
+            <div data-figma-node="5621:28335" role="cell" className="box-border flex-1 min-w-0 h-auto relative flex flex-row items-center gap-3">
+              <div data-figma-node="5621:28480" className="box-border w-[32px] shrink-0 h-[32px] rounded-[20px] relative flex flex-row items-center justify-center bg-color-18">
+                <Calendar data-figma-node="5621:28481" data-figma-component="5111:8245" className="box-border w-[16px] shrink-0 h-[16px] overflow-hidden" />
+              </div>
+              <p data-figma-node="5621:28337" className="box-border flex-1 min-w-0 h-auto min-h-[18px] font-onest text-[14px] font-[600] leading-[18px] text-left text-text-primary">4th of July</p>
+            </div>
+            <p data-figma-node="5621:28503" role="cell" className="box-border w-[150px] shrink-0 h-auto min-h-[18px] font-onest text-[14px] font-[400] leading-[18px] text-left whitespace-nowrap text-text-secondary">January 1, 2026</p>
+            <p data-figma-node="5621:28504" role="cell" className="box-border w-[150px] shrink-0 h-auto min-h-[18px] font-onest text-[14px] font-[400] leading-[18px] text-left whitespace-nowrap text-text-secondary">January 1, 2026</p>
+            <StatusColumnA03B73 data-figma-node="5621:28341" className="box-border w-[100px] shrink-0 h-auto" />
+            <ActionsF262E3 data-figma-node="5621:28344" className="box-border w-[100px] shrink-0 h-auto" />
+          </div>
+          <div data-figma-node="5621:28349" role="row" className="box-border self-stretch h-auto shrink-0 relative flex flex-row items-center gap-5 flex-wrap gap-y-3 border-b border-[#e2d9d0] pt-[12px] pr-[24px] pb-[11px] pl-[24px] min-w-[1360px]">
+            <div data-figma-node="5621:28350" role="cell" className="box-border flex-1 min-w-0 h-auto relative flex flex-row items-center gap-3">
+              <div data-figma-node="5621:28484" className="box-border w-[32px] shrink-0 h-[32px] rounded-[20px] relative flex flex-row items-center justify-center bg-color-18">
+                <Calendar data-figma-node="5621:28485" data-figma-component="5111:8245" className="box-border w-[16px] shrink-0 h-[16px] overflow-hidden" />
+              </div>
+              <p data-figma-node="5621:28352" className="box-border flex-1 min-w-0 h-auto min-h-[18px] font-onest text-[14px] font-[600] leading-[18px] text-left text-text-primary">Labor Day</p>
+            </div>
+            <p data-figma-node="5621:28506" role="cell" className="box-border w-[150px] shrink-0 h-auto min-h-[18px] font-onest text-[14px] font-[400] leading-[18px] text-left whitespace-nowrap text-text-secondary">January 1, 2026</p>
+            <p data-figma-node="5621:28507" role="cell" className="box-border w-[150px] shrink-0 h-auto min-h-[18px] font-onest text-[14px] font-[400] leading-[18px] text-left whitespace-nowrap text-text-secondary">January 1, 2026</p>
+            <StatusColumn05310C data-figma-node="5621:28356" className="box-border w-[100px] shrink-0 h-auto" />
+            <Actions65AFF5 data-figma-node="5621:28359" className="box-border w-[100px] shrink-0 h-auto" />
+          </div>
+          <div data-figma-node="5621:28364" role="row" className="box-border self-stretch h-auto shrink-0 relative flex flex-row items-center gap-5 flex-wrap gap-y-3 border-b border-[#e2d9d0] pt-[12px] pr-[24px] pb-[11px] pl-[24px] min-w-[1360px]">
+            <div data-figma-node="5621:28365" role="cell" className="box-border flex-1 min-w-0 h-auto relative flex flex-row items-center gap-3">
+              <div data-figma-node="5621:28488" className="box-border w-[32px] shrink-0 h-[32px] rounded-[20px] relative flex flex-row items-center justify-center bg-color-18">
+                <Calendar data-figma-node="5621:28489" data-figma-component="5111:8245" className="box-border w-[16px] shrink-0 h-[16px] overflow-hidden" />
+              </div>
+              <p data-figma-node="5621:28367" className="box-border flex-1 min-w-0 h-auto min-h-[18px] font-onest text-[14px] font-[600] leading-[18px] text-left text-text-primary">Christmas Day</p>
+            </div>
+            <p data-figma-node="5621:28512" role="cell" className="box-border w-[150px] shrink-0 h-auto min-h-[18px] font-onest text-[14px] font-[400] leading-[18px] text-left whitespace-nowrap text-text-secondary">January 1, 2026</p>
+            <p data-figma-node="5621:28513" role="cell" className="box-border w-[150px] shrink-0 h-auto min-h-[18px] font-onest text-[14px] font-[400] leading-[18px] text-left whitespace-nowrap text-text-secondary">January 1, 2026</p>
+            <StatusColumn05310C data-figma-node="5621:28371" className="box-border w-[100px] shrink-0 h-auto" />
+            <Actions65AFF5 data-figma-node="5621:28374" className="box-border w-[100px] shrink-0 h-auto" />
+          </div>
+          <div data-figma-node="5621:28379" role="row" className="box-border self-stretch h-auto shrink-0 relative flex flex-row items-center gap-5 pt-[12px] pr-[24px] pb-[12px] pl-[24px] flex-wrap gap-y-3 border-[#e2d9d0] border-[0px] min-w-[1360px]">
+            <div data-figma-node="5621:28380" role="cell" className="box-border flex-1 min-w-0 h-auto relative flex flex-row items-center gap-3">
+              <div data-figma-node="5621:28492" className="box-border w-[32px] shrink-0 h-[32px] rounded-[20px] relative flex flex-row items-center justify-center bg-color-18">
+                <Calendar data-figma-node="5621:28493" data-figma-component="5111:8245" className="box-border w-[16px] shrink-0 h-[16px] overflow-hidden" />
+              </div>
+              <p data-figma-node="5621:28382" className="box-border flex-1 min-w-0 h-auto min-h-[18px] font-onest text-[14px] font-[600] leading-[18px] text-left text-text-primary">Robert Taylor</p>
+            </div>
+            <p data-figma-node="5621:28515" role="cell" className="box-border w-[150px] shrink-0 h-auto min-h-[18px] font-onest text-[14px] font-[400] leading-[18px] text-left whitespace-nowrap text-text-secondary">January 1, 2026</p>
+            <p data-figma-node="5621:28516" role="cell" className="box-border w-[150px] shrink-0 h-auto min-h-[18px] font-onest text-[14px] font-[400] leading-[18px] text-left whitespace-nowrap text-text-secondary">January 1, 2026</p>
+            <StatusColumnA03B73 data-figma-node="5621:28386" className="box-border w-[100px] shrink-0 h-auto" />
+            <Actions65AFF5 data-figma-node="5621:28389" className="box-border w-[100px] shrink-0 h-auto" />
+          </div>
+        </div>
+        <PaginationB3EBDA data-figma-node="5621:28394" className="box-border self-stretch min-w-0 h-auto shrink-0" />
+      </div>
+    </section>
+  );
+}
