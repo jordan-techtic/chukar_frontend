@@ -12,6 +12,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(rootDir, './src'),
+      'next/navigation': path.resolve(rootDir, './src/lib/next-navigation-shim.ts'),
     },
   },
   test: {

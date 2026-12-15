@@ -12,7 +12,8 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "next/navigation": ["./src/lib/next-navigation-shim.ts"]
     },
     "strict": true,
     "noUnusedLocals": true,

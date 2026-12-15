@@ -1,6 +1,13 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
+
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn() }),
+  redirect: vi.fn(),
+  notFound: vi.fn(),
+}))
+
 import CategoryManagement from '@/components/features/CategoryManagement'
 import ErrorPage from '@/components/features/ErrorPage'
 import Home from '@/components/features/Home'
