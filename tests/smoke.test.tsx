@@ -4,6 +4,9 @@ import { describe, expect, it, vi } from 'vitest'
 import CategoryManagement from '@/components/features/CategoryManagement'
 import ErrorPage from '@/components/features/ErrorPage'
 import Home from '@/components/features/Home'
+import { MyProfilePage } from '@/components/luna-figma/MyProfilePage'
+import { WeekCalendarDefaultPage } from '@/components/luna-figma/WeekCalendarDefaultPage'
+import { FigmaScreenDataProvider } from '@/components/luna-figma/useFigmaScreenData'
 
 vi.mock('@/hooks/useCategoriesDemo', () => ({
   useCategoriesDemo: () => ({
@@ -73,5 +76,27 @@ describe('smoke', () => {
     expect(screen.getByRole('heading', { name: /manage category/i })).toBeInTheDocument()
     expect(screen.getByRole('dialog')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /create category/i })).toBeInTheDocument()
+  })
+
+  it('renders My Profile heading', () => {
+    render(
+      <MemoryRouter>
+        <FigmaScreenDataProvider routePath="my-profile">
+          <MyProfilePage />
+        </FigmaScreenDataProvider>
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('heading', { name: /my profile/i })).toBeInTheDocument()
+  })
+
+  it('renders Marketing Calendar heading on week calendar', () => {
+    render(
+      <MemoryRouter>
+        <FigmaScreenDataProvider routePath="week-calendar-default">
+          <WeekCalendarDefaultPage />
+        </FigmaScreenDataProvider>
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('heading', { name: /marketing calendar/i })).toBeInTheDocument()
   })
 })
