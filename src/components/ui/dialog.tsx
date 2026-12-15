@@ -1,38 +1,75 @@
-"use client";
+import * as React from "react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { cn } from "@/lib/utils";
 
-import {
-  useEffect,
-  useId,
-  useRef,
-  type CSSProperties,
-  type KeyboardEvent,
-  type MouseEvent,
-  type ReactNode,
-} from "react";
+const DialogRoot = DialogPrimitive.Root;
+const DialogTrigger = DialogPrimitive.Trigger;
+const DialogPortal = DialogPrimitive.Portal;
+const DialogClose = DialogPrimitive.Close;
 
-const FOCUSABLE =
-  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const DialogOverlay = React.forwardRef<
+  React.ElementRef<typeof DialogPrimitive.Overlay>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay>
+>(({ className, ...props }, ref) => (
+  <DialogPrimitive.Overlay
+    ref={ref}
+    className={cn("fixed inset-0 z-[9999] bg-black/50", className)}
+    {...props}
+  />
+));
+DialogOverlay.displayName = DialogPrimitive.Overlay.displayName;
 
-type DialogProps = {
+const DialogContent = React.forwardRef<
+  React.ElementRef<typeof DialogPrimitive.Content>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
+>(({ className, children, ...props }, ref) => (
+  <DialogPrimitive.Content
+    ref={ref}
+    className={cn("fixed left-1/2 top-1/2 z-[10000] -translate-x-1/2 -translate-y-1/2", className)}
+    {...props}
+  >
+    {children}
+  </DialogPrimitive.Content>
+));
+DialogContent.displayName = DialogPrimitive.Content.displayName;
+
+const DialogTitle = React.forwardRef<
+  React.ElementRef<typeof DialogPrimitive.Title>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
+>(({ className, ...props }, ref) => (
+  <DialogPrimitive.Title
+    ref={ref}
+    className={cn("font-onest text-body-20 text-color-12", className)}
+    {...props}
+  />
+));
+DialogTitle.displayName = DialogPrimitive.Title.displayName;
+
+const DialogDescription = React.forwardRef<
+  React.ElementRef<typeof DialogPrimitive.Description>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
+>(({ className, ...props }, ref) => (
+  <DialogPrimitive.Description
+    ref={ref}
+    className={cn("font-noto-sans text-body-sm-14 text-color-11", className)}
+    {...props}
+  />
+));
+DialogDescription.displayName = DialogPrimitive.Description.displayName;
+
+type CompatibilityDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  children: ReactNode;
-  /** Called instead of closing when the form is dirty; return false to keep open. */
+  children: React.ReactNode;
   onRequestClose?: () => boolean;
   labelledBy?: string;
   className?: string;
-  style?: CSSProperties;
-  overlayStyle?: CSSProperties;
+  style?: React.CSSProperties;
+  overlayStyle?: React.CSSProperties;
   restoreFocusSelector?: string;
 };
 
-function focusables(root: HTMLElement): HTMLElement[] {
-  return [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
-    (el) => !el.hasAttribute("disabled") && el.getAttribute("aria-hidden") !== "true",
-  );
-}
-
-export function Dialog({
+function Dialog({
   open,
   onOpenChange,
   children,
@@ -42,107 +79,56 @@ export function Dialog({
   style,
   overlayStyle,
   restoreFocusSelector,
-}: DialogProps) {
-  const panelRef = useRef<HTMLDivElement>(null);
-  const lastFocusRef = useRef<HTMLElement | null>(null);
-  const wasOpenRef = useRef(false);
-  const onRequestCloseRef = useRef(onRequestClose);
-  onRequestCloseRef.current = onRequestClose;
-  const onOpenChangeRef = useRef(onOpenChange);
-  onOpenChangeRef.current = onOpenChange;
-  const titleId = useId();
-
-  useEffect(() => {
-    if (!open) return;
-    lastFocusRef.current = document.activeElement as HTMLElement | null;
-    const panel = panelRef.current;
-    const nodes = panel ? focusables(panel) : [];
-    (nodes[0] ?? panel)?.focus();
-
-    const tryClose = () => {
-      if (onRequestCloseRef.current && onRequestCloseRef.current() === false) return;
-      onOpenChangeRef.current(false);
-    };
-    const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        tryClose();
-        return;
-      }
-      if (event.key !== "Tab" || !panel) return;
-      const list = focusables(panel);
-      if (list.length === 0) {
-        event.preventDefault();
-        panel.focus();
-        return;
-      }
-      const first = list[0];
-      const last = list[list.length - 1];
-      const active = document.activeElement as HTMLElement | null;
-      if (event.shiftKey && (active === first || !panel.contains(active))) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
-
-  useEffect(() => {
-    if (open) {
-      wasOpenRef.current = true;
-      return;
-    }
-    if (!wasOpenRef.current) return;
-    const restore =
-      (restoreFocusSelector ? document.querySelector<HTMLElement>(restoreFocusSelector) : null) ??
-      lastFocusRef.current;
-    restore?.focus?.();
-  }, [open, restoreFocusSelector]);
-
-  function requestClose() {
-    if (onRequestClose && onRequestClose() === false) return;
-    onOpenChange(false);
-  }
-
-  if (!open) return null;
-
-  const onBackdropClick = (event: MouseEvent<HTMLDivElement>) => {
-    if (event.target === event.currentTarget) requestClose();
-  };
-
-  const onPanelKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "Escape") {
-      event.stopPropagation();
-      requestClose();
-    }
-  };
-
+}: CompatibilityDialogProps) {
   return (
-    <div
-      className={className}
-      style={overlayStyle}
-      role="presentation"
-      onClick={onBackdropClick}
+    <DialogRoot
+      open={open}
+      onOpenChange={(next) => {
+        if (!next && onRequestClose && onRequestClose() === false) return;
+        onOpenChange(next);
+      }}
     >
-      <div
-        ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={labelledBy ?? titleId}
-        tabIndex={-1}
-        style={style}
-        onClick={(event) => event.stopPropagation()}
-        onKeyDown={onPanelKeyDown}
-      >
-        {children}
-      </div>
-    </div>
+      <DialogPortal>
+        <DialogOverlay className={className} style={overlayStyle} />
+        <DialogPrimitive.Content
+          aria-labelledby={labelledBy}
+          style={style}
+          className="z-[10000]"
+          onEscapeKeyDown={(event) => {
+            if (onRequestClose && onRequestClose() === false) {
+              event.preventDefault();
+            }
+          }}
+          onPointerDownOutside={(event) => {
+            if (onRequestClose && onRequestClose() === false) {
+              event.preventDefault();
+            }
+          }}
+          onCloseAutoFocus={(event) => {
+            if (!restoreFocusSelector) return;
+            const target = document.querySelector<HTMLElement>(restoreFocusSelector);
+            if (target) {
+              event.preventDefault();
+              target.focus();
+            }
+          }}
+        >
+          <DialogTitle className="sr-only">Dialog</DialogTitle>
+          {children}
+        </DialogPrimitive.Content>
+      </DialogPortal>
+    </DialogRoot>
   );
 }
+
+export {
+  Dialog,
+  DialogRoot,
+  DialogTrigger,
+  DialogPortal,
+  DialogClose,
+  DialogOverlay,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+};
